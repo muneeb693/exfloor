@@ -297,17 +297,14 @@
         @media (max-width: 520px) { .zr-footer-intro, .zr-footer-estimate { grid-column: 1 / -1; } }
         .zr-gallery { background: #14222d; color: #f5f9fb; padding: clamp(3.5rem, 8vw, 7.5rem) 1rem; }
         .zr-gallery-wrap { max-width: 74rem; margin: auto; }
-        .zr-gallery-grid { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: end; gap: clamp(1.5rem, 5vw, 4.5rem); }
-        .zr-gallery h2 { font: 700 clamp(2rem, 4.8vw, 4.4rem)/1.02 "Space Grotesk",sans-serif; letter-spacing: -.065em; margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
+        .zr-gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(.9rem,2.5vw,2rem); }
+
         .zr-gallery figure { margin: 0; min-width: 0; }
-        .zr-gallery img { display: block; width: 100%; object-fit: cover; object-position: center 69%; background: #263846; }
-        .zr-gallery-start img { aspect-ratio: 1.6; }
-        .zr-gallery-finish img { aspect-ratio: 1.22; }
+        .zr-gallery img { display: block; width: 100%; object-fit: cover; object-position: center 65%; aspect-ratio: 1.52; background: #263846; }
         .zr-gallery figcaption { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid #647f90; padding: .8rem 0; }
         .zr-gallery figcaption span { color: #a9def0; font-weight: 700; }
         @media (max-width: 640px) {
             .zr-gallery-grid { grid-template-columns: 1fr; }
-            .zr-gallery-start img, .zr-gallery-finish img { aspect-ratio: 1.6; }
         }
         .zr-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
         .zr-hero-actions button, .zr-hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: .4rem; font-weight: 700; transition: background .2s, border-color .2s; }
@@ -452,7 +449,40 @@
         @media (max-width: 360px) {
             .zr-hero-actions { grid-template-columns: 1fr; }
         }
+        .zr-hero-actions .zr-hero-primary,
+        .zr-nav-estimate,
+        .zr-estimate-sheet .zr-sheet-primary {
+            box-shadow: 0 3px 0 #416f86, 0 7px 14px #07152426;
+        }
+        .zr-hero-actions .zr-hero-primary:active,
+        .zr-nav-estimate:active,
+        .zr-estimate-sheet .zr-sheet-primary:active {
+            box-shadow: 0 1px 0 #416f86;
+            transform: translateY(2px);
+        }
+        .zr-estimator-grid,
+        .zr-estimate-section .zr-estimate-sheet {
+            box-shadow: 0 3px 0 #d9e6ed, 0 12px 28px #16374a13;
+        }
+        [data-surface-tilt] {
+            --tilt-x: 0deg;
+            --tilt-y: 0deg;
+            box-shadow: 0 3px 0 #89a4b4, 0 12px 24px #162d4024;
+        }
+        .zr-sample-frame[data-surface-tilt] {
+            margin: 0 3px;
+        }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            [data-surface-tilt] {
+                transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+                transition: transform .24s ease-out, box-shadow .24s ease-out;
+            }
+            [data-surface-tilt]:hover {
+                box-shadow: 0 5px 0 #89a4b4, 0 17px 30px #162d4030;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="classic.css">
 </head>
 <body class="antialiased selection:bg-sapphire selection:text-gunmetalDark">
 
@@ -475,41 +505,79 @@
     </div>
 </header>
 
-    <!-- ==================== 2. HIGH-IMPACT HERO SECTION ==================== -->
-    <section class="zr-video-hero relative flex items-center overflow-hidden">
-        <video id="hero-floor-video" class="zr-hero-video" muted loop playsinline preload="metadata" poster="roller-detail-hero.jpg" aria-hidden="true">
-            <source src="roller-detail-hero.mp4" type="video/mp4">
-        </video>
-        <div class="zr-video-shade" aria-hidden="true"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
+<section class="zr-classic-hero" aria-labelledby="hero-title">
+    <img src="sapphire-workshop.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+    <div class="zr-classic-hero-content">
+        <p class="zr-classic-hero-label">Z&amp;R Epoxy Pros · Family owned</p>
+        <h1 id="hero-title">Seamless<br>surfaces</h1>
+        <p class="zr-classic-hero-copy">Epoxy floors for garages, pole barns, basements and commercial spaces across Michigan. One family, one crew, a finish that outlives the mortgage.</p>
+        <div class="zr-classic-hero-actions">
+            <button type="button" data-go-estimate class="zr-classic-button">Get a free quote</button>
+            <a href="tel:+19893082980" class="zr-classic-hero-phone"><i class="fa-solid fa-phone" aria-hidden="true"></i> 989-308-2980</a>
+        </div>
+    </div>
+</section>
 
-                <!-- Left Value Proposition -->
-                <div class="zr-hero-copy space-y-7">
+<section id="services" class="zr-classic-section" aria-labelledby="zr-services-title">
+    <div class="zr-classic-wrap">
+        <h2 id="zr-services-title" class="zr-classic-title">Epoxy floor coating services</h2>
+        <div class="zr-service-circles" role="tablist" aria-label="Flooring services">
+            <button type="button" id="tab-garage" role="tab" aria-controls="coatings" aria-selected="true" tabindex="0"><img src="copper-coupe-garage.jpg" alt="" width="360" height="360" loading="lazy"><span>Garage floor coating</span></button>
+            <button type="button" id="tab-commercial" role="tab" aria-controls="commercial" aria-selected="false" tabindex="-1"><img src="concrete-floor-prep.jpg" alt="" width="360" height="360" loading="lazy"><span>Commercial epoxy flooring</span></button>
+            <button type="button" id="tab-basement" role="tab" aria-controls="basements" aria-selected="false" tabindex="-1"><img src="garage-after.jpg" alt="" width="360" height="360" loading="lazy"><span>Basements &amp; other concrete</span></button>
+        </div>
 
-                    <h1 class="zr-hero-title font-display font-bold text-white">
-                        Metallic &amp; flake<br><span>epoxy floors</span>
-                    </h1>
-
-                    <p class="zr-hero-description">
-                        Concrete prep and epoxy flooring for garages, basements, shops and commercial spaces.</p>
-
-                    <div class="zr-hero-actions">
-    <button type="button" data-go-estimate class="zr-hero-primary">Get a free estimate</button>
-    <a href="#visualizer" class="zr-hero-secondary">Explore floor finishes</a>
-</div>
-
-
-                </div>
-
-
-
+        <div id="coatings" class="zr-service-panel" role="tabpanel" aria-labelledby="tab-garage">
+            <h3 class="zr-service-panel-title">Choose your garage size</h3>
+            <div class="zr-garage-types">
+            <a href="#visualizer" data-garage-size="240"><strong>1-car garage</strong><span>240 sq ft estimate</span></a>
+            <a href="#visualizer" data-garage-size="440"><strong>2-car garage</strong><span>440 sq ft estimate</span></a>
+            <a href="#visualizer" data-garage-size="680"><strong>3-car garage</strong><span>680 sq ft estimate</span></a>
+            <a href="#visualizer" data-garage-size="custom"><strong>4-car &amp; custom garages</strong><span>Enter your floor area</span></a>
+        </div>
+        <h4 class="zr-coating-title">Garage floor finishes</h4>
+        <div class="zr-coating-grid">
+            <a href="#visualizer" data-pick-finish="gunmetal"><img src="garage-after.jpg" alt="" loading="lazy"><h3>Gunmetal flake</h3><p>A speckled gray finish for garages and workspaces.</p></a>
+            <a href="#visualizer" data-pick-finish="sapphire"><img src="sapphire-workshop.jpg" alt="" loading="lazy"><h3>Sapphire metallic</h3><p>Blue and silver ribbons with a reflective finish.</p></a>
+            <a href="#visualizer" data-pick-finish="arctic"><img class="zr-quartz-sample" src="garage-after.jpg" alt="" loading="lazy"><h3>Arctic silver quartz</h3><p>A lighter textured finish in cool gray tones.</p></a>
+            <a href="#visualizer" data-pick-finish="midnight"><img class="zr-marble-sample" src="sapphire-workshop.jpg" alt="" loading="lazy"><h3>Midnight marble</h3><p>Dark metallic color with charcoal veining.</p></a>
+        </div>
+        </div>
+        <div id="commercial" class="zr-service-panel zr-service-commercial" role="tabpanel" aria-labelledby="tab-commercial" hidden>
+            <h3 class="zr-service-panel-title">Floors for commercial spaces</h3>
+            <div class="zr-home-spaces zr-commercial-spaces">
+                <article><img src="service-bay.jpg" alt="Gray flake floor in an auto service bay" loading="lazy"><h4>Shops &amp; service bays</h4><p>Concrete prep and coating options for working floors.</p></article>
+                <article><img src="service-showroom.jpg" alt="Smooth gray epoxy floor in a retail showroom" loading="lazy"><h4>Showrooms &amp; retail</h4><p>Explore flake and metallic finishes for customer-facing spaces.</p></article>
+                <article><img src="service-warehouse.jpg" alt="Coated concrete floor in a warehouse aisle" loading="lazy"><h4>Warehouses</h4><p>Discuss slab condition, floor area and how the space is used.</p></article>
+            </div>
+            <button type="button" class="zr-classic-button zr-commercial-quote" data-go-estimate data-quote-space="Commercial space">Get a commercial estimate</button>
+        </div>
+        <div id="basements" class="zr-service-panel zr-service-home" role="tabpanel" aria-labelledby="tab-basement" hidden>
+            <h3 class="zr-service-panel-title">Other concrete spaces</h3>
+            <div class="zr-home-spaces">
+                <article>
+                    <img src="service-basement.jpg" alt="Finished basement with a slate epoxy floor" loading="lazy">
+                    <h4>Basements</h4>
+                    <p>Choose a finish for a rec room, utility area or unfinished concrete floor.</p>
+                    <button type="button" data-go-estimate data-quote-space="Basement">Estimate a basement</button>
+                </article>
+                <article>
+                    <img src="service-pole-barn.jpg" alt="Timber-framed pole barn with a coated gray floor" loading="lazy">
+                    <h4>Pole barns</h4>
+                    <p>Tell us about the slab, square footage and how you use the space.</p>
+                    <button type="button" data-go-estimate data-quote-space="Pole barn">Estimate a pole barn</button>
+                </article>
+                <article>
+                    <img src="service-workshop.jpg" alt="Home workshop with a dark speckled floor" loading="lazy">
+                    <h4>Home workshops</h4>
+                    <p>Compare coating options for your workspace or hobby room.</p>
+                    <button type="button" data-go-estimate data-quote-space="Home workshop">Estimate a workshop</button>
+                </article>
             </div>
         </div>
-    </section>
-
-    <!-- ==================== 3. INTERACTIVE VISUALIZER & LIVE QUOTE CALCULATOR (CRISP OFF-WHITE CONTRAST SECTION) ==================== -->
-    <section id="visualizer" class="zr-estimator">
+    </div>
+</section>
+<section id="visualizer" class="zr-estimator">
     <div class="zr-estimator-wrap">
         <h2>Choose a floor finish</h2>
         <p class="zr-estimator-intro">Compare the finishes and enter your floor size for a ballpark estimate.</p>
@@ -517,7 +585,7 @@
         <div class="zr-estimator-grid">
             <div class="zr-sample-board">
                 <figure>
-                    <div class="zr-sample-frame">
+                    <div class="zr-sample-frame" data-surface-tilt>
                         <img id="finish-photo" src="sapphire-workshop.jpg" alt="Illustration of a blue and silver metallic epoxy floor" loading="lazy">
                     </div>
                     <figcaption><strong id="viz-title">Sapphire Metallic Swirl</strong><span>Illustrative sample</span></figcaption>
@@ -562,54 +630,6 @@
     </div>
 </section>
 
-    <section id="gallery" class="zr-gallery">
-    <div class="zr-gallery-wrap">
-        <div class="zr-gallery-grid">
-            <div class="zr-gallery-start">
-                <h2>From bare concrete<br>to gray flake.</h2>
-                <figure>
-                    <img src="garage-before.jpg" alt="Garage with a dull, worn concrete floor" loading="lazy">
-                    <figcaption><span>Before</span> Worn concrete</figcaption>
-                </figure>
-            </div>
-            <figure class="zr-gallery-finish">
-                <img src="garage-after.jpg" alt="Garage with a satin gray flake epoxy floor" loading="lazy">
-                <figcaption><span>After</span> Gray flake epoxy</figcaption>
-            </figure>
-        </div>
-    </div>
-</section>
-
-<section id="flooring-videos" class="zr-reel" aria-labelledby="zr-reel-title">
-    <div class="zr-reel-wrap">
-        <div class="zr-reel-heading">
-            <h2 id="zr-reel-title">A closer look at epoxy.</h2>
-        </div>
-        <div class="zr-reel-grid">
-            <figure class="zr-reel-tile zr-reel-feature">
-                <img src="copper-coupe-garage.jpg" alt="Copper coupe parked on a reflective slate-blue metallic epoxy floor" loading="lazy">
-                <figcaption>Metallic epoxy <small>Finish illustration</small></figcaption>
-            </figure>
-            <figure class="zr-reel-tile zr-reel-pour">
-                <video muted playsinline preload="none" poster="reel-pour.jpg" aria-hidden="true" data-gallery-motion>
-                    <source src="reel-pour.mp4" type="video/mp4">
-                </video>
-                <figcaption>Resin pour</figcaption>
-            </figure>
-            <figure class="zr-reel-tile zr-reel-roller">
-                <video muted playsinline preload="none" poster="reel-roller.jpg" aria-hidden="true" data-gallery-motion>
-                    <source src="reel-roller.mp4" type="video/mp4">
-                </video>
-                <figcaption>Roller application</figcaption>
-            </figure>
-            <figure class="zr-reel-tile zr-reel-flake">
-                <img src="garage-after.jpg" alt="Illustration of a gray flake epoxy garage floor" loading="lazy">
-                <figcaption>Gray flake <small>Finish illustration</small></figcaption>
-            </figure>
-        </div>
-    </div>
-</section>
-    <!-- ==================== 5. 4-STEP ARMOR-SHIELD INSTALLATION PROCESS (CRISP OFF-WHITE SECTION) ==================== -->
     <section id="process" class="py-24 bg-white text-gunmetal border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16 reveal">
@@ -682,6 +702,54 @@
         </div>
     </section>
 
+<section id="gallery" class="zr-gallery" aria-labelledby="zr-gallery-title">
+    <div class="zr-gallery-wrap">
+        <h2 id="zr-gallery-title" class="zr-classic-title">Bare concrete to gray flake</h2>
+        <div class="zr-gallery-grid">
+            <figure>
+                <img src="garage-before.jpg" alt="Garage with a dull, worn concrete floor" loading="lazy">
+                <figcaption><span>Before</span> Worn concrete</figcaption>
+            </figure>
+            <figure>
+                <img src="garage-after.jpg" alt="Garage with a satin gray flake epoxy floor" loading="lazy">
+                <figcaption><span>After</span> Gray flake epoxy</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section id="flooring-videos" class="zr-reel" aria-labelledby="zr-reel-title">
+    <div class="zr-reel-wrap">
+        <div class="zr-reel-heading">
+            <h2 id="zr-reel-title">A closer look at epoxy.</h2>
+        </div>
+        <div class="zr-reel-grid">
+            <figure class="zr-reel-tile zr-reel-feature" data-surface-tilt>
+                <img src="copper-coupe-garage.jpg" alt="Copper coupe parked on a reflective slate-blue metallic epoxy floor" loading="lazy">
+                <figcaption>Metallic epoxy <small>Finish illustration</small></figcaption>
+            </figure>
+            <figure class="zr-reel-tile zr-reel-pour">
+                <video muted playsinline preload="none" poster="reel-pour.jpg" aria-hidden="true" data-gallery-motion>
+                    <source src="reel-pour.mp4" type="video/mp4">
+                </video>
+                <figcaption>Resin pour</figcaption>
+            </figure>
+            <figure class="zr-reel-tile zr-reel-roller">
+                <video muted playsinline preload="none" poster="reel-roller.jpg" aria-hidden="true" data-gallery-motion>
+                    <source src="reel-roller.mp4" type="video/mp4">
+                </video>
+                <figcaption>Roller application</figcaption>
+            </figure>
+            <figure class="zr-reel-tile zr-reel-flake">
+                <img src="garage-after.jpg" alt="Illustration of a gray flake epoxy garage floor" loading="lazy">
+                <figcaption>Gray flake <small>Finish illustration</small></figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+    <!-- ==================== 5. 4-STEP ARMOR-SHIELD INSTALLATION PROCESS (CRISP OFF-WHITE SECTION) ==================== -->
+
+
     <!-- ==================== 6. GREATER ROCHESTER SERVICE AREAS & FREE ESTIMATE SECTION ==================== -->
     <section id="estimate" class="zr-estimate-section" aria-label="Free flooring estimate">
     <div class="zr-quote-layout">
@@ -712,7 +780,7 @@
                                 <option value="Other Greater Rochester">Other Greater Rochester Area</option></select></div>
                 </div>
                 <div class="zr-sheet-grid zr-sheet-project">
-                    <div><label for="est-space">Space</label><select id="est-space" name="space"><option>Garage</option><option>Basement</option><option>Commercial space</option><option>Other</option></select></div>
+                    <div><label for="est-space">Space</label><select id="est-space" name="space"><option>Garage</option><option>Basement</option><option>Commercial space</option><option>Pole barn</option><option>Home workshop</option><option>Other</option></select></div>
                     <div><label for="est-sqft">Size (sq ft)</label><input id="est-sqft" name="sqft" type="number" required min="150" max="5000" value="440"></div>
                     <div class="zr-sheet-finish">
                     <label for="est-finish">Selected finish</label>
@@ -789,6 +857,55 @@
     <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const serviceTabs = [...document.querySelectorAll('.zr-service-circles [role="tab"]')];
+            function selectServiceTab(activeTab) {
+                serviceTabs.forEach((tab) => {
+                    const active = tab === activeTab;
+                    tab.setAttribute('aria-selected', String(active));
+                    tab.tabIndex = active ? 0 : -1;
+                    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+                });
+            }
+            serviceTabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => selectServiceTab(tab));
+                tab.addEventListener('keydown', (event) => {
+                    const positions = {
+                        ArrowRight: (index + 1) % serviceTabs.length,
+                        ArrowLeft: (index + serviceTabs.length - 1) % serviceTabs.length,
+                        Home: 0,
+                        End: serviceTabs.length - 1
+                    };
+                    if (!Object.hasOwn(positions, event.key)) return;
+                    event.preventDefault();
+                    const nextTab = serviceTabs[positions[event.key]];
+                    selectServiceTab(nextTab);
+                    nextTab.focus();
+                });
+            });
+            function selectLinkedService() {
+                const tab = serviceTabs.find((item) => '#' + item.getAttribute('aria-controls') === window.location.hash);
+                if (tab) selectServiceTab(tab);
+            }
+            window.addEventListener('hashchange', selectLinkedService);
+            selectLinkedService();
+
+            const tiltEnabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+            document.querySelectorAll('[data-surface-tilt]').forEach((surface) => {
+                const reset = () => {
+                    surface.style.removeProperty('--tilt-x');
+                    surface.style.removeProperty('--tilt-y');
+                };
+                surface.addEventListener('pointermove', (event) => {
+                    if (!tiltEnabled.matches || event.pointerType !== 'mouse') return;
+                    const bounds = surface.getBoundingClientRect();
+                    const horizontal = (event.clientX - bounds.left) / bounds.width - .5;
+                    const vertical = (event.clientY - bounds.top) / bounds.height - .5;
+                    surface.style.setProperty('--tilt-x', `${vertical * -6}deg`);
+                    surface.style.setProperty('--tilt-y', `${horizontal * 6}deg`);
+                });
+                surface.addEventListener('pointerleave', reset);
+                tiltEnabled.addEventListener('change', reset);
+            });
 
                         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 const galleryObserver = new IntersectionObserver((entries, observer) => {
@@ -800,11 +917,6 @@
                 }, { threshold: 0.45 });
                 document.querySelectorAll('[data-gallery-motion]').forEach((video) => galleryObserver.observe(video));
             }
-
-            const heroVideo = document.getElementById('hero-floor-video');
-            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            heroVideo.muted = true;
-            if (!reducedMotion.matches) heroVideo.play().catch(() => {});
 
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -896,6 +1008,26 @@
                 });
             });
 
+            document.querySelectorAll('[data-pick-finish]').forEach((link) => {
+                link.addEventListener('click', () => {
+                    const finish = [...finishButtons].find((option) => option.dataset.finish === link.dataset.pickFinish);
+                    finish?.click();
+                });
+            });
+            document.querySelectorAll('[data-garage-size]').forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    const size = [...sizeButtons].find((button) => button.dataset.sqft === link.dataset.garageSize);
+                    if (size) {
+                        size.click();
+                    } else {
+                        event.preventDefault();
+                        sqftInput.scrollIntoView({ block: 'center' });
+                        sqftInput.focus({ preventScroll: true });
+                        sqftInput.select();
+                    }
+                });
+            });
+
             function selectSheen(gloss) {
                 selectedSheen = gloss ? 'Mirror High-Gloss' : 'Architectural Satin';
                 sheenGlossBtn.setAttribute('aria-pressed', String(gloss));
@@ -927,7 +1059,9 @@
                 estimateName.focus({ preventScroll: true });
             }
 
-            function goToEstimate() {
+            function goToEstimate(event) {
+                const projectSpace = event?.currentTarget?.dataset.quoteSpace;
+                if (projectSpace) document.getElementById('est-space').value = projectSpace;
                 const finish = finishes[selectedFinishKey];
                 if (sqftInput.validity.valid) estSqftInput.value = sqftInput.value;
                 estFinishInput.value = finish.name + ' (' + selectedSheen + ')';
