@@ -1,58 +1,947 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Michigan epoxy flooring, concrete grinding and repairs, flake finishes and metallic epoxy. Request a free estimate from Z&R Epoxy Pros.">
-<title>Z&amp;R Epoxy Pros | Michigan Epoxy Flooring</title>
-<link rel="stylesheet" href="style.css">
-<script src="finish.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z&R Epoxy Pros | Armor-Shield Epoxy Flooring - Rochester, NY</title>
+    <link rel="icon" href="logo.jpg" type="image/jpeg">
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gunmetal: '#15222E',
+                        gunmetalDark: '#0C1721',
+                        gunmetalLight: '#223444',
+                        chromeSilver: '#9EB4C4',
+                        chromeLight: '#E3EEF4',
+                        sapphire: '#83CEE8',
+                        sapphireDeep: '#216886',
+                        offWhite: '#F5F9FB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Z&R Shield Brand Palette: Gunmetal Charcoal, Brushed Chrome & Electric Sapphire */
+        body {
+            background-color: #15222E;
+            color: #F5F9FB;
+            overflow-x: hidden;
+        }
+
+        /* Metallic Swirl & Sapphire Resin Hero Background */
+        .zr-hero-bg {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(131, 206, 232, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 82% 70%, rgba(33, 104, 134, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 50% 45%, #223444 0%, #11171F 100%);
+            position: relative;
+        }
+
+        .liquid-chrome-sheen {
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(226, 232, 240, 0.04) 35%,
+                rgba(131, 206, 232, 0.10) 48%,
+                rgba(158, 180, 196, 0.06) 60%,
+                transparent 75%
+            );
+            background-size: 200% 200%;
+            animation: sapphireFlow 11s ease-in-out infinite;
+        }
+
+        @keyframes sapphireFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Architectural Precision Grid */
+        .arch-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
+        }
+
+        /* Shield-Inspired Geometric Frame Clip */
+        .shield-frame {
+            clip-path: polygon(50% 0%, 100% 10%, 100% 72%, 50% 100%, 0% 72%, 0% 10%);
+        }
+
+        /* Gunmetal & Brushed Chrome Card Styling */
+        .zr-card-dark {
+            background: linear-gradient(145deg, #223444 0%, #141B24 100%);
+            border: 1px solid rgba(158, 180, 196, 0.18);
+            box-shadow: 0 20px 45px -15px rgba(8, 12, 18, 0.75);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .zr-card-dark:hover {
+            border-color: rgba(131, 206, 232, 0.55);
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(131, 206, 232, 0.16);
+        }
+
+        /* Crisp Off-White Contrast Card */
+        .zr-card-light {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 18px 38px -14px rgba(22, 29, 38, 0.10);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .zr-card-light:hover {
+            border-color: #216886;
+            transform: translateY(-4px);
+            box-shadow: 0 22px 44px -12px rgba(33, 104, 134, 0.16);
+        }
+
+        /* Brushed Chrome Text & Borders */
+        .chrome-gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E3EEF4 40%, #83CEE8 75%, #9EB4C4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sapphire-cta {
+            background: linear-gradient(135deg, #83CEE8 0%, #216886 100%);
+            color: #0C1721;
+            box-shadow: 0 10px 25px -5px rgba(131, 206, 232, 0.4);
+        }
+        .sapphire-cta:hover {
+            background: linear-gradient(135deg, #7DD3FC 0%, #0EA5E9 100%);
+        }
+
+        /* High-Gloss & Satin Topcoat Reflection Overlays */
+        .gloss-reflection {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.06) 35%,
+                transparent 50%,
+                rgba(131, 206, 232, 0.14) 85%,
+                rgba(255, 255, 255, 0.34) 100%
+            );
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .satin-reflection {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.10) 0%,
+                transparent 60%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Custom Sapphire Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #283444;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #83CEE8;
+            border: 3px solid #15222E;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 14px rgba(131, 206, 232, 0.75);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Before/After Slider Styling */
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .zr-logo {
+            display: block;
+            object-fit: contain;
+            border-radius: 0.65rem;
+            border: 1px solid #bad2df;
+            background: #f5f9fb;
+            box-shadow: 0 1px 0 #e3eef4, 0 5px 14px #09162280;
+        }
+        html { scroll-padding-top: 6rem; }
+        .zr-navbar { position: sticky; top: 0; z-index: 50; padding: .6rem 1rem; background: #0b141de8; backdrop-filter: blur(16px); }
+        .zr-nav-shell { position: relative; max-width: 80rem; margin: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(.65rem,2vw,2rem); min-height: 4.25rem; border-bottom: 1px solid #4d697a; }
+        .zr-nav-brand { display: flex; align-items: center; gap: .7rem; white-space: nowrap; line-height: 1.15; }
+        .zr-nav-brand small { display: block; color: #afc7d7; font-size: .78rem; margin-top: .2rem; }
+        .zr-nav-links { align-self: stretch; justify-self: center; display: flex; align-items: stretch; gap: clamp(.7rem,2vw,1.65rem); }
+        .zr-nav-links a { position: relative; display: flex; align-items: center; padding: 0 .15rem; color: #c5d6e0; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+        .zr-nav-links a::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: #8cdaf4; opacity: 0; transform: scaleX(.4); transition: opacity .2s, transform .2s; }
+        .zr-nav-links a:hover, .zr-nav-links a[aria-current="location"] { color: #fff; }
+        .zr-nav-links a:hover::after, .zr-nav-links a[aria-current="location"]::after { opacity: 1; transform: scaleX(1); }
+        .zr-nav-actions { display: flex; align-items: center; gap: .5rem; }
+        .zr-nav-estimate, .zr-nav-toggle { padding: .65rem .85rem; font-size: .9rem; font-weight: 750; white-space: nowrap; }
+        .zr-nav-estimate { background: #a5dff3; color: #0c2635; border-radius: .2rem .7rem .2rem .7rem; box-shadow: 0 2px 0 #4987a2; }
+        .zr-nav-estimate:hover { background: #dbf4ff; }
+        .zr-nav-toggle { display: none; color: #edf7ff; border: 1px solid #6b8395; border-radius: .25rem; }
+        .zr-navbar :focus-visible { outline: 2px solid #83cee8; outline-offset: 3px; }
+        @media (max-width: 900px) {
+            .zr-nav-shell { grid-template-columns: 1fr auto; }
+            .zr-nav-toggle { display: block; }
+            .zr-nav-links { display: none; position: absolute; top: calc(100% + .45rem); left: 0; right: 0; gap: 0; background: #132532; border: 1px solid #4d697a; box-shadow: 0 12px 25px #080f15a0; }
+            .zr-nav-links.is-open { display: grid; }
+            .zr-nav-links a { padding: .75rem 1rem; }
+            .zr-nav-links a + a { border-top: 1px solid #3a5262; }
+            .zr-nav-links a::after { inset: .45rem auto .45rem 0; width: 2px; height: auto; }
+        }
+        @media (max-width: 410px) {
+            .zr-navbar { padding-inline: .5rem; }
+            .zr-nav-brand img { width: 41px; height: 41px; }
+            .zr-nav-brand span { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { .zr-nav-links a::after { transition: none; } }
+        .zr-video-hero { isolation: isolate; min-height: clamp(32rem, 78svh, 54rem); padding-block: 5rem; background: #0c1721; }
+        .zr-hero-video, .zr-video-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .zr-hero-video { object-fit: cover; object-position: center 58%; }
+        .zr-video-shade { background: linear-gradient(90deg, #091521f2 0%, #091521e0 24%, #0915218c 51%, #09152119 82%), linear-gradient(0deg,#09152166,transparent 55%); }
+        @media (max-width: 640px) { .zr-hero-video { width: 100%; object-position: 60% center; } .zr-video-shade { background: #070e18a8; } }
+        .zr-estimator { background: #ebf0f2; color: #15222e; padding: clamp(3rem,7vw,6rem) 1rem; }
+        .zr-estimator-wrap { max-width: 72rem; margin: auto; }
+        .zr-estimator h2 { font: 700 clamp(2rem,5vw,3.6rem)/1.04 "Space Grotesk",sans-serif; letter-spacing: -.055em; }
+        .zr-estimator-intro { margin-top: .75rem; color: #43596a; }
+        .zr-estimator-grid { margin-top: 2rem; display: grid; grid-template-columns: 1.36fr 1fr; border: 1px solid #aabdc9; background: #fbfdfe; }
+        .zr-sample-board, .zr-estimate-form { min-width: 0; padding: clamp(1rem,3vw,2rem); }
+        .zr-sample-board { border-right: 1px solid #aabdc9; }
+        .zr-sample-frame { aspect-ratio: 2.05; background: #233643; overflow: hidden; }
+        .zr-sample-frame img { height: 100%; width: 100%; object-fit: cover; object-position: center 70%; }
+        .zr-sample-frame img[data-finish="arctic"] { filter: grayscale(.95) brightness(1.25); }
+        .zr-sample-frame img[data-finish="midnight"] { filter: grayscale(.88) brightness(.82); }
+        .zr-sample-frame img[data-finish="arctic"], .zr-sample-frame img[data-finish="midnight"] { object-position: center 83%; }
+        .zr-sample-board figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem .7rem; padding: .65rem 0 1rem; }
+        .zr-sample-board figcaption span, .zr-estimate-detail { font-size: .88rem; color: #43596a; }
+        .zr-estimator fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .zr-estimator legend, .zr-size-field label { font-weight: 700; font-size: .95rem; margin-bottom: .5rem; }
+        .zr-finish-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+        .finish-btn, .zr-field-options button { border: 1px solid #aabdc9; background: #fff; color: #15222e; padding: .55rem .65rem; text-align: left; font-size: .9rem; font-weight: 650; }
+        .finish-btn { display: flex; align-items: center; gap: .6rem; min-height: 3.25rem; }
+        .zr-finish-chip { flex: 0 0 1.55rem; height: 1.55rem; border: 1px solid #688193; background: #4683a3; }
+        [data-finish="gunmetal"] .zr-finish-chip { background: #5c6269; }
+        [data-finish="arctic"] .zr-finish-chip { background: #c8d1d6; }
+        [data-finish="midnight"] .zr-finish-chip { background: #242c34; }
+        .finish-btn[aria-pressed="true"], .zr-field-options button[aria-pressed="true"] { background: #deedf4; border-color: #216886; box-shadow: inset 0 -2px #216886; }
+        .zr-estimate-form h3 { font: 700 clamp(1.4rem,3vw,2rem)/1.1 "Space Grotesk",sans-serif; margin: 0 0 1.25rem; letter-spacing: -.035em; }
+        .zr-field-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .zr-field-options button { min-width: 4rem; text-align: center; }
+        .zr-size-field { margin-top: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; }
+        .zr-size-field label { margin: 0; }
+        .zr-size-field input { border: 1px solid #8095a4; background: #fff; width: 7rem; padding: .45rem .65rem; }
+        .zr-estimate-total { border-top: 1px solid #aabdc9; margin-top: 1.35rem; padding-top: .85rem; }
+        #calc-price-range { color: #15222e; font: 700 clamp(1.65rem,4vw,2.5rem)/1.2 "Space Grotesk",sans-serif; margin: .25rem 0; }
+        .zr-estimate-submit { width: 100%; margin-top: 1rem; padding: .7rem; background: #17384b; color: white; font-weight: 700; }
+        .zr-estimator button:hover { border-color: #216886; }
+        .zr-estimate-submit:hover { background: #216886; }
+        .zr-estimator :focus-visible { outline: 2px solid #216886; outline-offset: 2px; }
+        @media (max-width: 740px) {
+            .zr-estimator-grid { grid-template-columns: 1fr; }
+            .zr-sample-board { border-right: 0; border-bottom: 1px solid #aabdc9; }
+        }
+        @media (max-width: 380px) { .zr-finish-options { grid-template-columns: 1fr; } }
+        .zr-footer { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid #345064; background: radial-gradient(ellipse at 87% 120%,#234c65 0%,transparent 60%),linear-gradient(130deg,#10191f,#131f29 62%,#192c3e); color: #f5f9fb; }
+        .zr-footer::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: repeating-radial-gradient(ellipse 26rem 19rem at 113% -23%, transparent 0 2rem,#78c8e80e 2.1rem 3.45rem,transparent 3.55rem 5.6rem); mask-image: linear-gradient(90deg,transparent 50%,#000); }
+        .zr-footer-wrap { max-width: 74rem; margin: auto; padding: clamp(2.5rem,6vw,4.5rem) 1.25rem 0; }
+        .zr-footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.35fr; gap: 1.5rem clamp(1rem,3vw,2.5rem); }
+        .zr-footer h2 { font-size: 1rem; font-weight: 700; margin: 0 0 .9rem; }
+        .zr-footer p, .zr-footer nav a, .zr-footer-bottom { font-size: .9rem; color: #b9cbd8; }
+        .zr-footer-brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.2rem/1.2 "Space Grotesk",sans-serif; }
+        .zr-footer-intro p { max-width: 30ch; margin-top: .75rem; line-height: 1.55; }
+        .zr-footer nav a { display: block; width: fit-content; margin-bottom: .55rem; }
+        .zr-footer a:hover { color: #aee9ff; text-decoration: underline; }
+        .zr-footer-estimate button { margin-top: .8rem; padding: .65rem .85rem; background: #a3def1; color: #102430; font-weight: 700; font-size: .88rem; border-radius: .45rem; }
+        .zr-footer-estimate button:hover { background: #d1f2ff; }
+        .zr-footer :focus-visible { outline: 2px solid #a3def1; outline-offset: 3px; }
+        .zr-footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1rem; border-top: 1px solid #8bafc14a; padding: 1.05rem 0; margin-top: clamp(2rem,5vw,4.25rem); }
+        .zr-footer-bottom small { font-size: inherit; }
+        @media (max-width: 860px) { .zr-footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 520px) { .zr-footer-intro, .zr-footer-estimate { grid-column: 1 / -1; } }
+        .zr-gallery { background: #14222d; color: #f5f9fb; padding: clamp(3.5rem, 8vw, 7.5rem) 1rem; }
+        .zr-gallery-wrap { max-width: 74rem; margin: auto; }
+        .zr-gallery-grid { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: end; gap: clamp(1.5rem, 5vw, 4.5rem); }
+        .zr-gallery h2 { font: 700 clamp(2rem, 4.8vw, 4.4rem)/1.02 "Space Grotesk",sans-serif; letter-spacing: -.065em; margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
+        .zr-gallery figure { margin: 0; min-width: 0; }
+        .zr-gallery img { display: block; width: 100%; object-fit: cover; object-position: center 69%; background: #263846; }
+        .zr-gallery-start img { aspect-ratio: 1.6; }
+        .zr-gallery-finish img { aspect-ratio: 1.22; }
+        .zr-gallery figcaption { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid #647f90; padding: .8rem 0; }
+        .zr-gallery figcaption span { color: #a9def0; font-weight: 700; }
+        @media (max-width: 640px) {
+            .zr-gallery-grid { grid-template-columns: 1fr; }
+            .zr-gallery-start img, .zr-gallery-finish img { aspect-ratio: 1.6; }
+        }
+        .zr-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+        .zr-hero-actions button, .zr-hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: .4rem; font-weight: 700; transition: background .2s, border-color .2s; }
+        .zr-hero-actions .zr-hero-primary { background: #a2ddf0; border-color: #a2ddf0; color: #102431; }
+        .zr-hero-actions .zr-hero-primary:hover { background: #d0eff9; border-color: #d0eff9; }
+        .zr-hero-actions .zr-hero-secondary { background: #0d1e2bde; border-color: #9ebfce; color: #eff9fd; }
+        .zr-hero-actions .zr-hero-secondary:hover { background: #203e50; border-color: #c9e6f1; }
+        .zr-hero-actions :focus-visible { outline: 2px solid #e8f8ff; outline-offset: 4px; }
+        .zr-estimate-sheet { position: relative; width: min(100%, 37rem); max-height: 92dvh; overflow-y: auto; padding: clamp(1rem,4vw,2.25rem); background: #f8fafb; color: #162a38; border-top: .22rem solid #3f7894; border-radius: .4rem; box-shadow: 0 1.25rem 4rem #030a1270; }
+        .zr-estimate-sheet h2 { margin: 0; padding-right: 2.4rem; font: 700 clamp(1.6rem,4vw,2.2rem)/1.12 "Space Grotesk",sans-serif; letter-spacing: -.04em; }
+        .zr-sheet-intro { color: #435b6a; font-size: .95rem; margin: .5rem 0 1.3rem; }
+        #estimate-form { display: grid; gap: 1rem; }
+        .zr-sheet-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem 1rem; }
+        .zr-estimate-sheet label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: .35rem; }
+        .zr-estimate-sheet label span { color: #526876; font-weight: 400; }
+        .zr-estimate-sheet input, .zr-estimate-sheet select, .zr-estimate-sheet textarea { width: 100%; color: #162a38; background: #fff; border: 1px solid #91a8b5; border-radius: .2rem; padding: .6rem .7rem; font-size: 1rem; }
+        .zr-estimate-sheet textarea { resize: vertical; }
+        .zr-sheet-finish { border-block: 1px solid #b8c9d2; padding: .65rem 0; }
+        .zr-sheet-finish input { border: 0; padding: 0; background: transparent; font-weight: 650; }
+        .zr-sheet-primary, .zr-sheet-secondary { display: inline-flex; justify-content: center; padding: .7rem 1rem; border-radius: .24rem; font-weight: 700; text-align: center; }
+        .zr-sheet-primary { background: #174258; color: #fff; }
+        .zr-sheet-primary:hover { background: #25637d; }
+        .zr-sheet-secondary { border: 1px solid #91a8b5; }
+        .zr-estimate-sheet :focus-visible { outline: 2px solid #216886; outline-offset: 2px; }
+        .zr-sheet-summary > div:not([hidden]) { display: grid; grid-template-columns: minmax(5rem,.6fr) 1fr; gap: .7rem; border-bottom: 1px solid #c8d5dd; padding: .65rem 0; }
+        .zr-sheet-summary dd { font-weight: 650; overflow-wrap: anywhere; }
+        .zr-sheet-summary .zr-sheet-range dd { font-size: 1.25rem; }
+        .zr-sheet-summary-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+        @media (max-width: 520px) { .zr-sheet-grid { grid-template-columns: 1fr; } }
+        .zr-coverage-header h2 { font: 700 clamp(2.2rem,5vw,4.2rem)/1 "Space Grotesk",sans-serif; letter-spacing: -.055em; }
+        .zr-coverage-header p { margin-top: .7rem; color: #3f596a; }
+        .zr-coverage-header button { padding: .72rem 1.15rem; border-radius: .25rem; background: #174258; color: #fff; font-weight: 700; }
+        .zr-coverage-header button:hover { background: #25637d; }
+        .zr-coverage-header button:focus-visible { outline: 2px solid #25637d; outline-offset: 3px; }
+        .zr-coverage-towns li { padding: .9rem 0; border-bottom: 1px solid #9eb4c2; font-weight: 650; }
+        .zr-reel { background: #0b151f; color: #eef6fb; padding: clamp(3rem,7vw,6rem) 1.25rem; }
+        .zr-reel-wrap { max-width: 74rem; margin: auto; }
+        .zr-reel-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.5rem; }
+        .zr-reel-heading h2 { font: 700 clamp(2.5rem,6vw,5.25rem)/.98 "Space Grotesk",sans-serif; letter-spacing: -.07em; }
+        .zr-reel-heading p { max-width: 35ch; color: #b8cbd7; }
+        .zr-reel-grid { display: grid; grid-template-columns: minmax(0,2.1fr) minmax(0,1fr); gap: clamp(1rem,3vw,2.5rem); border-top: 1px solid #567080; padding-top: 1rem; }
+        .zr-reel :focus-visible { outline: 2px solid #83cee8; outline-offset: 3px; }
+        @media(max-width: 700px) { .zr-reel-grid { grid-template-columns: 1fr; } }
+        .zr-estimator, .zr-gallery, .zr-reel, .zr-estimate-section { background: #fff; color: #162a38; }
+        .zr-gallery, .zr-reel, .zr-estimate-section { border-top: 1px solid #dde6ec; }
+        .zr-gallery figcaption span { color: #215d78; }
+        .zr-reel-heading p, .zr-reel-clips button span { color: #435b6a; }
+        .zr-estimate-section { padding: clamp(3rem,7vw,6rem) 1.25rem; }
+        .zr-estimate-section .zr-estimate-sheet { width: min(100%, 43rem); max-height: none; overflow: visible; margin: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+        .zr-estimate-section .zr-estimate-sheet h2 { padding-right: 0; }
+        .zr-quote-layout { max-width: 74rem; margin: auto; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,6vw,5rem); align-items: start; }
+        .zr-quote-label { color: #216886; font-weight: 700; }
+        .zr-quote-intro h2 { margin: .7rem 0 1rem; font: 700 clamp(2.3rem,5vw,4.3rem)/1.02 "Space Grotesk",sans-serif; letter-spacing: -.055em; }
+        .zr-quote-intro h2 span { color: #486779; }
+        .zr-quote-copy { max-width: 43ch; color: #435b6a; }
+        .zr-quote-contact { margin-top: clamp(1.5rem,4vw,3rem); font-style: normal; }
+        .zr-quote-contact a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; padding: .85rem 0; border-bottom: 1px solid #bcced8; font-weight: 650; }
+        .zr-quote-contact small { color: #486779; font-weight: 500; }
+        .zr-quote-contact a:hover { color: #216886; text-decoration: underline; }
+        .zr-estimate-section .zr-estimate-sheet { width: 100%; max-width: none; background: #fff; border: 1px solid #bdced8; border-top: 4px solid #3e7895; padding: clamp(1rem,3vw,2.1rem); color: #162a38; box-shadow: 0 12px 28px #18384b12; }
+        .zr-estimate-sheet label span, .zr-estimate-sheet .zr-sheet-intro { color: #496373; }
+        .zr-estimate-sheet input, .zr-estimate-sheet select, .zr-estimate-sheet textarea { background: #fff; color: #162a38; border-color: #a4b9c6; color-scheme: light; }
+        .zr-estimate-sheet input::placeholder, .zr-estimate-sheet textarea::placeholder { color: #526b7a; }
+        .zr-estimate-sheet .zr-sheet-project { grid-template-columns: 1fr .8fr 1.3fr; }
+        .zr-estimate-sheet .zr-sheet-finish { border: 0; padding: 0; }
+        .zr-estimate-sheet .zr-sheet-finish input { border: 1px solid #a4b9c6; background: #eef5f8; padding: .6rem .7rem; font-weight: 400; text-overflow: ellipsis; }
+        .zr-estimate-sheet .zr-sheet-primary { background: #174258; color: #fff; }
+        .zr-estimate-sheet .zr-sheet-primary:hover { background: #25637d; }
+        .zr-estimate-sheet .zr-sheet-summary > div:not([hidden]) { border-bottom-color: #c7d8e1; }
+        .zr-estimate-sheet :focus-visible { outline-color: #216886; }
+        @media (max-width: 850px) { .zr-quote-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) { .zr-estimate-sheet .zr-sheet-project { grid-template-columns: 1fr; } }
+        .zr-reel-grid { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); grid-template-rows: repeat(2,minmax(0,1fr)); gap: .8rem; min-height: clamp(24rem,40vw,34rem); }
+        .zr-reel-tile { position: relative; isolation: isolate; overflow: hidden; border-radius: .95rem; background: #162a38; margin: 0; min-height: 0; }
+        .zr-reel-feature { grid-row: span 2; }
+        .zr-reel-feature img { object-position: center 55%; }
+        .zr-reel-flake { grid-column: 2 / -1; }
+        .zr-reel-tile img, .zr-reel-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 67%; }
+        .zr-reel-pour video { object-position: center 78%; }
+        .zr-reel-tile figcaption { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .55rem; padding: 2rem .9rem .75rem; background: linear-gradient(transparent,#0b1722df); color: #fff; font-weight: 700; }
+        .zr-reel-tile small { color: #e1edf4; font-weight: 400; font-size: .82rem; }
+        .zr-estimator-grid, .zr-gallery img, .zr-estimate-section .zr-estimate-sheet { border-radius: 1rem; }
+        .zr-estimator-grid, .zr-sample-frame { overflow: hidden; }
+        .zr-sample-frame { border-radius: .75rem; }
+        .finish-btn, .zr-field-options button, .zr-size-field input, .zr-estimate-submit,
+        .zr-estimate-sheet input, .zr-estimate-sheet select, .zr-estimate-sheet textarea,
+        .zr-sheet-primary, .zr-sheet-secondary { border-radius: .6rem; }
+        .zr-estimate-sheet .zr-sheet-finish input { border-radius: .6rem; }
+        @media (max-width: 700px) {
+            .zr-reel-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; }
+            .zr-reel-tile { min-height: 9.5rem; }
+            .zr-reel-feature, .zr-reel-flake { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1.75; }
+        }
+        .zr-quote-intro { position: relative; padding: clamp(1rem,3vw,1.8rem) 0 0 clamp(1rem,3vw,1.8rem); border-left: 1px solid #b5cbd7; }
+        .zr-quote-intro::before { content: ""; position: absolute; inset: 0 auto auto -1px; width: 3rem; height: 3px; background: #3e7895; }
+        .zr-quote-contact { border-top: 1px solid #bcced8; }
+        .zr-quote-contact a { padding-inline: .55rem; }
+        .zr-quote-contact a:hover { background: #eef5f8; }
+        .zr-hero-copy { grid-column: 1 / -1; max-width: min(100%, 35rem); }
+        .zr-hero-title { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1.02; letter-spacing: -.055em; }
+        .zr-hero-title span { color: #a2ddf0; }
+        .zr-hero-description { max-width: 37ch; color: #e1eaf0; font-size: clamp(1rem, 1.65vw, 1.2rem); line-height: 1.55; }
+        @media (max-width: 640px) {
+            .zr-video-hero { align-items: end; padding-block: 5rem 2rem; }
+            .zr-video-hero .zr-video-shade { background: linear-gradient(0deg,#091521f5 4%,#091521bf 44%,#09152126 86%); }
+            .zr-video-hero .zr-hero-video { object-position: 59% center; }
+        }
+    </style>
 </head>
-<body>
-<header class="top wrap">
-  <a class="brand" href="#home" aria-label="Z and R Epoxy Pros home"><b>Z&amp;R</b><span>EPOXY<br>PROS</span></a>
-  <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#finishes">Finishes</a><a class="outline" href="#quote">Free estimate</a></nav>
+<body class="antialiased selection:bg-sapphire selection:text-gunmetalDark">
+
+    <header class="zr-navbar">
+    <div class="zr-nav-shell">
+        <a href="#" class="zr-nav-brand" aria-label="Z&amp;R Epoxy Pros home">
+            <img src="logo.jpg" alt="" width="48" height="48" class="zr-logo">
+            <span><strong>Z&amp;R Epoxy Pros</strong><small>Rochester, NY</small></span>
+        </a>
+        <nav id="mobile-menu" class="zr-nav-links" aria-label="Main navigation">
+            <a href="#visualizer">Floor visualizer</a>
+            <a href="#gallery">Before &amp; after</a>
+            <a href="#process">Our process</a>
+            <a href="#estimate">Free estimate</a>
+        </nav>
+        <div class="zr-nav-actions">
+            <button type="button" data-go-estimate class="zr-nav-estimate">Free estimate</button>
+            <button type="button" id="mobile-menu-btn" class="zr-nav-toggle" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+        </div>
+    </div>
 </header>
-<main id="home">
-  <section class="hero wrap">
-    <div class="intro">
-      <p class="label">MICHIGAN EPOXY FLOORING</p>
-      <h1>From bare<br>concrete to<br><em>bold floors.</em></h1>
-      <p>Concrete prep, repair and epoxy floor coatings with flake or metallic finishes.</p>
-      <a class="button" href="#quote">Get a free estimate</a>
+
+    <!-- ==================== 2. HIGH-IMPACT HERO SECTION ==================== -->
+    <section class="zr-video-hero relative flex items-center overflow-hidden">
+        <video id="hero-floor-video" class="zr-hero-video" muted loop playsinline preload="metadata" poster="roller-detail-hero.jpg" aria-hidden="true">
+            <source src="roller-detail-hero.mp4" type="video/mp4">
+        </video>
+        <div class="zr-video-shade" aria-hidden="true"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Value Proposition -->
+                <div class="zr-hero-copy space-y-7">
+
+                    <h1 class="zr-hero-title font-display font-bold text-white">
+                        Metallic &amp; flake<br><span>epoxy floors</span>
+                    </h1>
+
+                    <p class="zr-hero-description">
+                        Concrete prep and epoxy flooring for garages, basements, shops and commercial spaces.</p>
+
+                    <div class="zr-hero-actions">
+    <button type="button" data-go-estimate class="zr-hero-primary">Get a free estimate</button>
+    <a href="#visualizer" class="zr-hero-secondary">Explore floor finishes</a>
+</div>
+
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE VISUALIZER & LIVE QUOTE CALCULATOR (CRISP OFF-WHITE CONTRAST SECTION) ==================== -->
+    <section id="visualizer" class="zr-estimator">
+    <div class="zr-estimator-wrap">
+        <h2>Choose a floor finish</h2>
+        <p class="zr-estimator-intro">Compare the finishes and enter your floor size for a ballpark estimate.</p>
+
+        <div class="zr-estimator-grid">
+            <div class="zr-sample-board">
+                <figure>
+                    <div class="zr-sample-frame">
+                        <img id="finish-photo" src="sapphire-workshop.jpg" alt="Illustration of a blue and silver metallic epoxy floor" loading="lazy">
+                    </div>
+                    <figcaption><strong id="viz-title">Sapphire Metallic Swirl</strong><span>Illustrative sample</span></figcaption>
+                </figure>
+                <fieldset id="finish-selector">
+                    <legend>Floor finish</legend>
+                    <div class="zr-finish-options">
+                        <button type="button" data-finish="sapphire" aria-pressed="true" class="finish-btn"><span class="zr-finish-chip"></span>Sapphire Metallic Swirl</button>
+                        <button type="button" data-finish="gunmetal" aria-pressed="false" class="finish-btn"><span class="zr-finish-chip"></span>Gunmetal Flake</button>
+                        <button type="button" data-finish="arctic" aria-pressed="false" class="finish-btn"><span class="zr-finish-chip"></span>Arctic Silver Quartz</button>
+                        <button type="button" data-finish="midnight" aria-pressed="false" class="finish-btn"><span class="zr-finish-chip"></span>Midnight Marble</button>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="zr-estimate-form">
+                <h3>Estimate your project</h3>
+                <fieldset>
+                    <legend>Topcoat sheen</legend>
+                    <div class="zr-field-options">
+                        <button type="button" id="sheen-gloss" aria-pressed="true">Gloss</button>
+                        <button type="button" id="sheen-satin" aria-pressed="false">Satin</button>
+                    </div>
+                </fieldset>
+                <div class="zr-size-field">
+                    <label for="sqft-input">Floor area (sq ft)</label>
+                    <input type="number" id="sqft-input" required min="150" max="5000" value="440">
+                </div>
+                <div class="zr-field-options" aria-label="Garage sizes">
+                    <button type="button" class="size-preset-btn" aria-pressed="false" data-sqft="240" data-label="1-Car Garage">1-car</button>
+                    <button type="button" class="size-preset-btn" aria-pressed="true" data-sqft="440" data-label="2-Car Garage">2-car</button>
+                    <button type="button" class="size-preset-btn" aria-pressed="false" data-sqft="680" data-label="3-Car Garage">3-car</button>
+                </div>
+                <div class="zr-estimate-total">
+                    <p>Estimated installed cost</p>
+                    <p id="calc-price-range" aria-live="polite">$3,740 – $5,060</p>
+                    <p class="zr-estimate-detail">Final pricing depends on the condition of your concrete and the prep it needs.</p>
+                </div>
+                <button type="button" id="populate-quote-btn" class="zr-estimate-submit">Request a free estimate</button>
+            </div>
+        </div>
     </div>
-    <figure class="feature">
-      <canvas data-finish="flake" width="800" height="700" aria-hidden="true"></canvas>
-      <figcaption>Illustrated flake finish</figcaption>
-    </figure>
-  </section>
-  <section class="services" id="services">
-    <div class="wrap section">
-      <p class="label">SERVICES</p>
-      <h2>From prep to topcoat.</h2>
-      <div class="steps">
-        <article><h3>Clear the space</h3><p>Junk removal helps get the work area ready for floor preparation.</p></article>
-        <article><h3>Grind &amp; repair</h3><p>Concrete surface grinding and patching for cracks, breaks and divots.</p></article>
-        <article><h3>Coat &amp; finish</h3><p>Epoxy base coats and topcoats with options for flakes and metallic color.</p></article>
-      </div>
+</section>
+
+    <section id="gallery" class="zr-gallery">
+    <div class="zr-gallery-wrap">
+        <div class="zr-gallery-grid">
+            <div class="zr-gallery-start">
+                <h2>From bare concrete<br>to gray flake.</h2>
+                <figure>
+                    <img src="garage-before.jpg" alt="Garage with a dull, worn concrete floor" loading="lazy">
+                    <figcaption><span>Before</span> Worn concrete</figcaption>
+                </figure>
+            </div>
+            <figure class="zr-gallery-finish">
+                <img src="garage-after.jpg" alt="Garage with a satin gray flake epoxy floor" loading="lazy">
+                <figcaption><span>After</span> Gray flake epoxy</figcaption>
+            </figure>
+        </div>
     </div>
-  </section>
-  <section class="wrap section" id="finishes">
-    <p class="label">FINISH OPTIONS</p>
-    <h2>Find your finish.</h2>
-    <p class="muted">Illustrated samples</p>
-    <div class="samples">
-      <article><canvas data-finish="flake" width="680" height="340" aria-hidden="true"></canvas><h3>Flake epoxy</h3><p>Colored chips give the surface a speckled look.</p></article>
-      <article><canvas data-finish="metallic" width="680" height="340" aria-hidden="true"></canvas><h3>Metallic epoxy</h3><p>Swirls of metallic pigment create a flowing pattern.</p></article>
+</section>
+
+<section id="flooring-videos" class="zr-reel" aria-labelledby="zr-reel-title">
+    <div class="zr-reel-wrap">
+        <div class="zr-reel-heading">
+            <h2 id="zr-reel-title">A closer look at epoxy.</h2>
+        </div>
+        <div class="zr-reel-grid">
+            <figure class="zr-reel-tile zr-reel-feature">
+                <img src="copper-coupe-garage.jpg" alt="Copper coupe parked on a reflective slate-blue metallic epoxy floor" loading="lazy">
+                <figcaption>Metallic epoxy <small>Finish illustration</small></figcaption>
+            </figure>
+            <figure class="zr-reel-tile zr-reel-pour">
+                <video muted playsinline preload="none" poster="reel-pour.jpg" aria-hidden="true" data-gallery-motion>
+                    <source src="reel-pour.mp4" type="video/mp4">
+                </video>
+                <figcaption>Resin pour</figcaption>
+            </figure>
+            <figure class="zr-reel-tile zr-reel-roller">
+                <video muted playsinline preload="none" poster="reel-roller.jpg" aria-hidden="true" data-gallery-motion>
+                    <source src="reel-roller.mp4" type="video/mp4">
+                </video>
+                <figcaption>Roller application</figcaption>
+            </figure>
+            <figure class="zr-reel-tile zr-reel-flake">
+                <img src="garage-after.jpg" alt="Illustration of a gray flake epoxy garage floor" loading="lazy">
+                <figcaption>Gray flake <small>Finish illustration</small></figcaption>
+            </figure>
+        </div>
     </div>
-  </section>
-  <section class="quote" id="quote">
-    <div class="wrap section contact">
-      <div><p class="label">FREE ESTIMATES · MICHIGAN</p><h2>Tell us about your floor.</h2><p>Include your city, approximate floor size, current surface condition and preferred finish.</p></div>
-      <div class="contact-links"><a class="button" href="https://www.facebook.com/people/ZR-EpoxyPros/61596763631440/">Contact on Facebook</a><a class="outline" href="https://www.craigslist.org/view/d/rochester-zr-epoxy-pros-epoxy-flooring/bT6BoAJvu3Gs1N7oyh4KFz">View Craigslist listing</a></div>
+</section>
+    <!-- ==================== 5. 4-STEP ARMOR-SHIELD INSTALLATION PROCESS (CRISP OFF-WHITE SECTION) ==================== -->
+    <section id="process" class="py-24 bg-white text-gunmetal border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-gunmetal mt-3">4-Step Armor-Shield Installation Process</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    A coating is only as strong as the concrete preparation beneath it. Every Z&R floor follows our industrial 4-stage shield protocol.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+                <!-- Step 1: Diamond Grinding -->
+                <div class="zr-card-light rounded-3xl p-7 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <!-- Shield Motif Step Badge -->
+                        <div class="w-12 h-14 shield-frame bg-gunmetal text-sapphire flex items-center justify-center font-display font-bold text-lg shadow-md">
+                            01
+                        </div>
+                        <i class="fa-solid fa-compact-disc text-2xl text-slate-300"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gunmetal">Diamond Grinding</h3>
+                    <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+                        We mechanically profile the entire concrete slab using industrial planetary diamond grinders and HEPA dustless vacuums to open concrete pores for a permanent bond.
+                    </p>
+                </div>
+
+                <!-- Step 2: Crack & Joint Repair -->
+                <div class="zr-card-light rounded-3xl p-7 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-14 shield-frame bg-gunmetalLight text-chromeLight flex items-center justify-center font-display font-bold text-lg shadow-md">
+                            02
+                        </div>
+                        <i class="fa-solid fa-trowel text-2xl text-slate-300"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gunmetal">Crack & Joint Repair</h3>
+                    <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+                        Every crack, salt pit, and expansion joint is chased out and rebuilt with rapid-cure structural polyurea mender, then ground completely smooth and seamless.
+                    </p>
+                </div>
+
+                <!-- Step 3: Base Coat & Flake/Metallic Broadcast -->
+                <div class="zr-card-light rounded-3xl p-7 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-14 shield-frame bg-sapphireDeep text-white flex items-center justify-center font-display font-bold text-lg shadow-md">
+                            03
+                        </div>
+                        <i class="fa-solid fa-fill-drip text-2xl text-slate-300"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gunmetal">Base Coat & Broadcast</h3>
+                    <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+                        We apply a thick 100% solids pigmented base coat followed by full-rejection vinyl flake broadcast or hand-troweled 3D metallic pigments.
+                    </p>
+                </div>
+
+                <!-- Step 4: UV-Stable Polyaspartic Clear Coat -->
+                <div class="zr-card-light rounded-3xl p-7 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-14 shield-frame bg-sapphire text-gunmetalDark flex items-center justify-center font-display font-bold text-lg shadow-md">
+                            04
+                        </div>
+                        <i class="fa-solid fa-shield-virus text-2xl text-slate-300"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gunmetal">UV-Stable Polyaspartic Clear Coat</h3>
+                    <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+                        Locked in with an ultra-durable aliphatic polyaspartic clear topcoat that resists UV yellowing, road salt, chemicals, and hot tires.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. GREATER ROCHESTER SERVICE AREAS & FREE ESTIMATE SECTION ==================== -->
+    <section id="estimate" class="zr-estimate-section" aria-label="Free flooring estimate">
+    <div class="zr-quote-layout">
+        <div class="zr-quote-intro">
+            <p class="zr-quote-label">Free estimate</p>
+            <h2>Get a quote on<br><span>your next project.</span></h2>
+            <p class="zr-quote-copy">Tell us about your space and roughly how big it is. We can give you a starting range and discuss what your floor needs.</p>
+            <address class="zr-quote-contact">
+                <a href="tel:+19893082980"><span>989-308-2980</span><small>Call or text</small></a>
+                <a href="mailto:zrepoxypro@gmail.com"><span>zrepoxypro@gmail.com</span><small>Email</small></a>
+            </address>
+        </div>
+        <div class="zr-estimate-sheet">
+        <div id="modal-form-wrapper">
+            <form id="estimate-form">
+                <div class="zr-sheet-grid">
+                    <div><label for="est-name">Full name</label><input id="est-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required></div>
+                    <div><label for="est-phone">Phone</label><input id="est-phone" name="phone" type="tel" autocomplete="tel" placeholder="(989) 000-0000" required></div>
+                    <div><label for="est-email">Email <span>(optional)</span></label><input id="est-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+                    <div><label for="est-town">City</label><select id="est-town" name="town"><option value="Rochester">Rochester, NY</option>
+                                <option value="Greece">Greece, NY</option>
+                                <option value="Irondequoit">Irondequoit, NY</option>
+                                <option value="Webster">Webster, NY</option>
+                                <option value="Pittsford">Pittsford, NY</option>
+                                <option value="Henrietta">Henrietta, NY</option>
+                                <option value="Fairport">Fairport, NY</option>
+                                <option value="Penfield">Penfield, NY</option>
+                                <option value="Other Greater Rochester">Other Greater Rochester Area</option></select></div>
+                </div>
+                <div class="zr-sheet-grid zr-sheet-project">
+                    <div><label for="est-space">Space</label><select id="est-space" name="space"><option>Garage</option><option>Basement</option><option>Commercial space</option><option>Other</option></select></div>
+                    <div><label for="est-sqft">Size (sq ft)</label><input id="est-sqft" name="sqft" type="number" required min="150" max="5000" value="440"></div>
+                    <div class="zr-sheet-finish">
+                    <label for="est-finish">Selected finish</label>
+                    <input id="est-finish" name="finish" type="text" value="Sapphire Metallic Swirl (Mirror High-Gloss)" readonly>
+                </div>
+                </div>
+                <div>
+                    <label for="est-notes">Anything else <span>(optional)</span></label>
+                    <textarea id="est-notes" name="notes" rows="3" placeholder="For example, a two-car garage with a few cracks."></textarea>
+                </div>
+                <button type="submit" class="zr-sheet-primary">Review estimate</button>
+            </form>
+        </div>
+        <div id="modal-summary-wrapper" class="hidden">
+            <h2 id="estimate-summary-title" tabindex="-1">Your estimate</h2>
+            <p class="zr-sheet-intro">Share these details with Z&amp;R on Facebook to follow up.</p>
+            <dl class="zr-sheet-summary">
+                <div><dt>Name</dt><dd id="sum-name"></dd></div>
+                <div><dt>Phone</dt><dd id="sum-phone"></dd></div>
+                <div id="sum-email-row" hidden><dt>Email</dt><dd id="sum-email"></dd></div>
+                <div><dt>Space</dt><dd id="sum-space"></dd></div>
+                <div><dt>Location</dt><dd id="sum-town"></dd></div>
+                <div><dt>Finish</dt><dd id="sum-finish"></dd></div>
+                <div><dt>Floor area</dt><dd id="sum-sqft"></dd></div>
+                <div id="sum-notes-row" hidden><dt>Notes</dt><dd id="sum-notes"></dd></div>
+                <div class="zr-sheet-range"><dt>Estimated cost</dt><dd id="sum-price"></dd></div>
+            </dl>
+            <div class="zr-sheet-summary-actions">
+                <a class="zr-sheet-primary" href="https://www.facebook.com/people/ZR-EpoxyPros/61596763631440/" target="_blank" rel="noopener noreferrer">Message on Facebook</a>
+                <button type="button" id="modal-done-btn" class="zr-sheet-secondary">Edit details</button>
+            </div>
+        </div>
     </div>
-  </section>
-</main>
-<footer class="wrap"><span>Z&amp;R Epoxy Pros</span><span>Epoxy flooring · Michigan</span></footer>
+    </div>
+</section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="zr-footer">
+    <div class="zr-footer-wrap">
+        <div class="zr-footer-grid">
+            <div class="zr-footer-intro">
+                <a class="zr-footer-brand" href="#" aria-label="Z&amp;R Epoxy Pros home">
+                    <img src="logo.jpg" alt="" width="48" height="48" class="zr-logo">
+                    <strong>Z&amp;R Epoxy Pros</strong>
+                </a>
+                <p>Metallic and flake epoxy floors for homes and businesses in Greater Rochester, NY.</p>
+            </div>
+            <nav aria-label="Flooring links">
+                <h2>Flooring</h2>
+                <a href="#visualizer">Explore finishes</a>
+                <a href="#gallery">Before &amp; after</a>
+                <a href="#flooring-videos">Flooring videos</a>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <a href="#process">Our process</a>
+                <a href="#estimate">Free estimate</a>
+            </nav>
+            <div class="zr-footer-estimate">
+                <h2>Planning a project?</h2>
+                <p>Tell us about your floor.</p>
+                <button type="button" data-go-estimate>Request a free estimate</button>
+            </div>
+        </div>
+        <div class="zr-footer-bottom">
+            <small>&copy; 2026 Z&amp;R Epoxy Pros. All rights reserved.</small>
+        </div>
+    </div>
+</footer>
+
+    <!-- ==================== INTERACTIVE FREE ESTIMATE REQUEST MODAL ==================== -->
+
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+                        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const galleryObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        observer.unobserve(entry.target);
+                        entry.target.play().catch(() => {});
+                    });
+                }, { threshold: 0.45 });
+                document.querySelectorAll('[data-gallery-motion]').forEach((video) => galleryObserver.observe(video));
+            }
+
+            const heroVideo = document.getElementById('hero-floor-video');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            heroVideo.muted = true;
+            if (!reducedMotion.matches) heroVideo.play().catch(() => {});
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            function setMenuOpen(open) {
+                mobileMenu.classList.toggle('is-open', open);
+                mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            }
+            mobileMenuBtn.addEventListener('click', () => {
+                setMenuOpen(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
+            });
+            mobileMenu.addEventListener('click', (event) => {
+                if (event.target.closest('a')) setMenuOpen(false);
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                    setMenuOpen(false);
+                    mobileMenuBtn.focus();
+                }
+            });
+
+            /* 3. Z&R SIGNATURE FINISH VISUALIZER & LIVE QUOTE CALCULATOR */
+            const sectionLinks = [...mobileMenu.querySelectorAll('a[href^="#"]')];
+            const navSections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));
+            function updateCurrentSection() {
+                const offset = mobileMenuBtn.closest('header').getBoundingClientRect().bottom + 28;
+                let current = -1;
+                navSections.forEach((section, index) => {
+                    const bounds = section.getBoundingClientRect();
+                    if (bounds.top <= offset && bounds.bottom > offset) current = index;
+                });
+                sectionLinks.forEach((link, index) => {
+                    if (index === current) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+            window.addEventListener('scroll', updateCurrentSection, { passive: true });
+            window.addEventListener('resize', updateCurrentSection);
+            updateCurrentSection();
+
+            const finishes = {
+                sapphire: { name: 'Sapphire Metallic Swirl', minRate: 8.5, maxRate: 11.5, photo: 'sapphire-workshop.jpg', alt: 'Blue and silver metallic epoxy floor illustration' },
+                gunmetal: { name: 'Gunmetal Flake', minRate: 6.5, maxRate: 8.5, photo: 'garage-after.jpg', alt: 'Gray flake epoxy floor illustration' },
+                arctic: { name: 'Arctic Silver Quartz', minRate: 7.5, maxRate: 9.5, photo: 'garage-after.jpg', alt: 'Light gray textured floor color reference' },
+                midnight: { name: 'Midnight Marble', minRate: 8.5, maxRate: 11.5, photo: 'sapphire-workshop.jpg', alt: 'Charcoal metallic floor color reference' }
+            };
+            const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+            const finishPhoto = document.getElementById('finish-photo');
+            const finishTitle = document.getElementById('viz-title');
+            const finishButtons = document.querySelectorAll('.finish-btn');
+            const sizeButtons = document.querySelectorAll('.size-preset-btn');
+            const sqftInput = document.getElementById('sqft-input');
+            const calcPriceRange = document.getElementById('calc-price-range');
+            const sheenGlossBtn = document.getElementById('sheen-gloss');
+            const sheenSatinBtn = document.getElementById('sheen-satin');
+            let selectedFinishKey = 'sapphire';
+            let selectedSheen = 'Mirror High-Gloss';
+
+            function estimateRange(sqft) {
+                const finish = finishes[selectedFinishKey];
+                const low = Math.round(sqft * finish.minRate / 10) * 10;
+                const high = Math.round(sqft * finish.maxRate / 10) * 10;
+                return currency.format(low) + ' – ' + currency.format(high);
+            }
+
+            function updatePrice() {
+                calcPriceRange.textContent = sqftInput.validity.valid && sqftInput.value
+                    ? estimateRange(Number(sqftInput.value))
+                    : 'Enter 150–5,000 sq ft';
+            }
+
+            function updateSizeSelection() {
+                sizeButtons.forEach((button) => {
+                    const matches = button.dataset.sqft === sqftInput.value;
+                    button.setAttribute('aria-pressed', String(matches));
+                });
+                updatePrice();
+            }
+
+            finishButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    selectedFinishKey = button.dataset.finish;
+                    const finish = finishes[selectedFinishKey];
+                    finishButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+                    finishPhoto.src = finish.photo;
+                    finishPhoto.alt = finish.alt;
+                    finishPhoto.dataset.finish = selectedFinishKey;
+                    finishTitle.textContent = finish.name;
+                    updatePrice();
+                });
+            });
+
+            function selectSheen(gloss) {
+                selectedSheen = gloss ? 'Mirror High-Gloss' : 'Architectural Satin';
+                sheenGlossBtn.setAttribute('aria-pressed', String(gloss));
+                sheenSatinBtn.setAttribute('aria-pressed', String(!gloss));
+            }
+
+            sheenGlossBtn.addEventListener('click', () => selectSheen(true));
+            sheenSatinBtn.addEventListener('click', () => selectSheen(false));
+            sizeButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    sqftInput.value = button.dataset.sqft;
+                    updateSizeSelection();
+                });
+            });
+            sqftInput.addEventListener('input', updateSizeSelection);
+            updatePrice();
+
+                        const estimateSection = document.getElementById('estimate');
+            const estimateForm = document.getElementById('modal-form-wrapper');
+            const estimateSummary = document.getElementById('modal-summary-wrapper');
+            const estSqftInput = document.getElementById('est-sqft');
+            const estFinishInput = document.getElementById('est-finish');
+            const estimateName = document.getElementById('est-name');
+
+            function showEstimateForm() {
+                estimateSummary.classList.add('hidden');
+                estimateForm.classList.remove('hidden');
+                estimateSection.scrollIntoView();
+                estimateName.focus({ preventScroll: true });
+            }
+
+            function goToEstimate() {
+                const finish = finishes[selectedFinishKey];
+                if (sqftInput.validity.valid) estSqftInput.value = sqftInput.value;
+                estFinishInput.value = finish.name + ' (' + selectedSheen + ')';
+                showEstimateForm();
+            }
+
+            document.querySelectorAll('[data-go-estimate]').forEach((button) => {
+                button.addEventListener('click', goToEstimate);
+            });
+            document.getElementById('populate-quote-btn').addEventListener('click', () => {
+                if (sqftInput.reportValidity()) goToEstimate();
+            });
+            document.getElementById('modal-done-btn').addEventListener('click', showEstimateForm);
+
+            document.getElementById('estimate-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('est-name').value.trim();
+                const phone = document.getElementById('est-phone').value.trim();
+                const town = document.getElementById('est-town').value;
+                const sqft = estSqftInput.value;
+                const finish = estFinishInput.value;
+
+                document.getElementById('sum-name').textContent = name;
+                document.getElementById('sum-phone').textContent = phone;
+                const email = document.getElementById('est-email').value.trim();
+                document.getElementById('sum-email').textContent = email;
+                document.getElementById('sum-email-row').hidden = !email;
+                document.getElementById('sum-space').textContent = document.getElementById('est-space').value;
+                document.getElementById('sum-town').textContent = `${town}, NY`;
+                document.getElementById('sum-finish').textContent = finish;
+                document.getElementById('sum-sqft').textContent = `${Number(sqft).toLocaleString()} sq ft`;
+                document.getElementById('sum-price').textContent = estimateRange(Number(sqft));
+
+                estimateForm.classList.add('hidden');
+                const notes = document.getElementById('est-notes').value.trim();
+                document.getElementById('sum-notes').textContent = notes;
+                document.getElementById('sum-notes-row').hidden = !notes;
+                estimateSummary.classList.remove('hidden');
+                estimateSection.scrollIntoView();
+                document.getElementById('estimate-summary-title').focus({ preventScroll: true });
+            });
+
+            /* 6. SCROLL REVEAL OBSERVER */
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        });
+    </script>
 </body>
 </html>
