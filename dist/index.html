@@ -415,6 +415,43 @@
             .zr-video-hero .zr-video-shade { background: linear-gradient(0deg,#091521f5 4%,#091521bf 44%,#09152126 86%); }
             .zr-video-hero .zr-hero-video { object-position: 59% center; }
         }
+        @media (max-width: 900px) {
+            html { scroll-padding-top: 5rem; }
+            .zr-nav-shell { min-height: 3.65rem; }
+            .zr-nav-estimate, .zr-nav-toggle, .zr-nav-links a { min-height: 44px; }
+            .zr-nav-links { max-height: calc(100dvh - 5rem); overflow-y: auto; }
+        }
+        @media (max-width: 640px) {
+            .zr-navbar { padding-inline: .75rem; }
+            .zr-nav-shell { grid-template-columns: minmax(0,1fr) auto; gap: .5rem; }
+            .zr-nav-actions { gap: .35rem; }
+            .zr-nav-estimate, .zr-nav-toggle { padding-inline: .65rem; }
+            .zr-video-hero { min-height: clamp(27rem,72svh,36rem); padding: 4.5rem 0 1.5rem; }
+            .zr-video-hero > div.relative { padding-inline: 1.125rem; }
+            .zr-hero-copy > * + * { margin-top: 1rem; }
+            .zr-hero-title { font-size: clamp(2.35rem,8.3vw,3.4rem); }
+            .zr-hero-description { max-width: 35ch; }
+            .zr-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; max-width: 30rem; }
+            .zr-hero-actions button, .zr-hero-actions a { padding-inline: .55rem; text-align: center; font-size: .92rem; }
+            .zr-estimator, .zr-gallery, .zr-reel, .zr-estimate-section { padding: 2.75rem 1rem; }
+            .zr-estimator-grid { margin-top: 1.25rem; }
+            .zr-sample-frame { aspect-ratio: 1.55; }
+            .zr-field-options button, .zr-estimate-submit, .zr-sheet-primary, .zr-sheet-secondary { min-height: 44px; }
+            .zr-reel-grid { gap: .55rem; }
+            .zr-reel-tile figcaption { padding: 1.5rem .6rem .55rem; font-size: .9rem; }
+            #process { padding-block: 2.75rem; }
+            #process .mb-16 { margin-bottom: 1.5rem; }
+            #process .zr-card-light { padding: 1rem; }
+            #process .zr-card-light > div:first-child { margin-bottom: .75rem; }
+            .zr-quote-layout { gap: 1.5rem; }
+            .zr-quote-intro { padding-left: 1rem; }
+            .zr-quote-contact { margin-top: 1.15rem; }
+            .zr-estimate-sheet input, .zr-estimate-sheet select, .zr-estimate-sheet textarea { font-size: 16px; }
+            .zr-footer-wrap { padding-inline: 1rem; }
+        }
+        @media (max-width: 360px) {
+            .zr-hero-actions { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-sapphire selection:text-gunmetalDark">
