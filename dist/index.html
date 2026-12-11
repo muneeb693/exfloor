@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Z&R Epoxy Pros | Armor-Shield Epoxy Flooring - Rochester, NY</title>
     <link rel="icon" href="logo.jpg" type="image/jpeg">
-    <!-- Google Fonts: Space Grotesk & Inter -->
+    <!-- Google Fonts: Instrument Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -30,7 +30,7 @@
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
+                        display: ['Instrument Sans', 'Inter', 'sans-serif'],
                     }
                 }
             }
@@ -239,7 +239,7 @@
         @media (max-width: 640px) { .zr-hero-video { width: 100%; object-position: 60% center; } .zr-video-shade { background: #070e18a8; } }
         .zr-estimator { background: #ebf0f2; color: #15222e; padding: clamp(3rem,7vw,6rem) 1rem; }
         .zr-estimator-wrap { max-width: 72rem; margin: auto; }
-        .zr-estimator h2 { font: 700 clamp(2rem,5vw,3.6rem)/1.04 "Space Grotesk",sans-serif; letter-spacing: -.055em; }
+        .zr-estimator h2 { font: 700 clamp(2rem,5vw,3.6rem)/1.04 "Instrument Sans","Inter",sans-serif; letter-spacing: -.055em; }
         .zr-estimator-intro { margin-top: .75rem; color: #43596a; }
         .zr-estimator-grid { margin-top: 2rem; display: grid; grid-template-columns: 1.36fr 1fr; border: 1px solid #aabdc9; background: #fbfdfe; }
         .zr-sample-board, .zr-estimate-form { min-width: 0; padding: clamp(1rem,3vw,2rem); }
@@ -261,14 +261,14 @@
         [data-finish="arctic"] .zr-finish-chip { background: #c8d1d6; }
         [data-finish="midnight"] .zr-finish-chip { background: #242c34; }
         .finish-btn[aria-pressed="true"], .zr-field-options button[aria-pressed="true"] { background: #deedf4; border-color: #216886; box-shadow: inset 0 -2px #216886; }
-        .zr-estimate-form h3 { font: 700 clamp(1.4rem,3vw,2rem)/1.1 "Space Grotesk",sans-serif; margin: 0 0 1.25rem; letter-spacing: -.035em; }
+        .zr-estimate-form h3 { font: 700 clamp(1.4rem,3vw,2rem)/1.1 "Instrument Sans","Inter",sans-serif; margin: 0 0 1.25rem; letter-spacing: -.035em; }
         .zr-field-options { display: flex; flex-wrap: wrap; gap: .45rem; }
         .zr-field-options button { min-width: 4rem; text-align: center; }
         .zr-size-field { margin-top: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; }
         .zr-size-field label { margin: 0; }
         .zr-size-field input { border: 1px solid #8095a4; background: #fff; width: 7rem; padding: .45rem .65rem; }
         .zr-estimate-total { border-top: 1px solid #aabdc9; margin-top: 1.35rem; padding-top: .85rem; }
-        #calc-price-range { color: #15222e; font: 700 clamp(1.65rem,4vw,2.5rem)/1.2 "Space Grotesk",sans-serif; margin: .25rem 0; }
+        #calc-price-range { color: #15222e; font: 700 clamp(1.65rem,4vw,2.5rem)/1.2 "Instrument Sans","Inter",sans-serif; margin: .25rem 0; }
         .zr-estimate-submit { width: 100%; margin-top: 1rem; padding: .7rem; background: #17384b; color: white; font-weight: 700; }
         .zr-estimator button:hover { border-color: #216886; }
         .zr-estimate-submit:hover { background: #216886; }
@@ -284,7 +284,7 @@
         .zr-footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.35fr; gap: 1.5rem clamp(1rem,3vw,2.5rem); }
         .zr-footer h2 { font-size: 1rem; font-weight: 700; margin: 0 0 .9rem; }
         .zr-footer p, .zr-footer nav a, .zr-footer-bottom { font-size: .9rem; color: #b9cbd8; }
-        .zr-footer-brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.2rem/1.2 "Space Grotesk",sans-serif; }
+        .zr-footer-brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.2rem/1.2 "Instrument Sans","Inter",sans-serif; }
         .zr-footer-intro p { max-width: 30ch; margin-top: .75rem; line-height: 1.55; }
         .zr-footer nav a { display: block; width: fit-content; margin-bottom: .55rem; }
         .zr-footer a:hover { color: #aee9ff; text-decoration: underline; }
@@ -314,7 +314,7 @@
         .zr-hero-actions .zr-hero-secondary:hover { background: #203e50; border-color: #c9e6f1; }
         .zr-hero-actions :focus-visible { outline: 2px solid #e8f8ff; outline-offset: 4px; }
         .zr-estimate-sheet { position: relative; width: min(100%, 37rem); max-height: 92dvh; overflow-y: auto; padding: clamp(1rem,4vw,2.25rem); background: #f8fafb; color: #162a38; border-top: .22rem solid #3f7894; border-radius: .4rem; box-shadow: 0 1.25rem 4rem #030a1270; }
-        .zr-estimate-sheet h2 { margin: 0; padding-right: 2.4rem; font: 700 clamp(1.6rem,4vw,2.2rem)/1.12 "Space Grotesk",sans-serif; letter-spacing: -.04em; }
+        .zr-estimate-sheet h2 { margin: 0; padding-right: 2.4rem; font: 700 clamp(1.6rem,4vw,2.2rem)/1.12 "Instrument Sans","Inter",sans-serif; letter-spacing: -.04em; }
         .zr-sheet-intro { color: #435b6a; font-size: .95rem; margin: .5rem 0 1.3rem; }
         #estimate-form { display: grid; gap: 1rem; }
         .zr-sheet-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem 1rem; }
@@ -334,7 +334,7 @@
         .zr-sheet-summary .zr-sheet-range dd { font-size: 1.25rem; }
         .zr-sheet-summary-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
         @media (max-width: 520px) { .zr-sheet-grid { grid-template-columns: 1fr; } }
-        .zr-coverage-header h2 { font: 700 clamp(2.2rem,5vw,4.2rem)/1 "Space Grotesk",sans-serif; letter-spacing: -.055em; }
+        .zr-coverage-header h2 { font: 700 clamp(2.2rem,5vw,4.2rem)/1 "Instrument Sans","Inter",sans-serif; letter-spacing: -.055em; }
         .zr-coverage-header p { margin-top: .7rem; color: #3f596a; }
         .zr-coverage-header button { padding: .72rem 1.15rem; border-radius: .25rem; background: #174258; color: #fff; font-weight: 700; }
         .zr-coverage-header button:hover { background: #25637d; }
@@ -343,7 +343,7 @@
         .zr-reel { background: #0b151f; color: #eef6fb; padding: clamp(3rem,7vw,6rem) 1.25rem; }
         .zr-reel-wrap { max-width: 74rem; margin: auto; }
         .zr-reel-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.5rem; }
-        .zr-reel-heading h2 { font: 700 clamp(2.5rem,6vw,5.25rem)/.98 "Space Grotesk",sans-serif; letter-spacing: -.07em; }
+        .zr-reel-heading h2 { font: 700 clamp(2.5rem,6vw,5.25rem)/.98 "Instrument Sans","Inter",sans-serif; letter-spacing: -.07em; }
         .zr-reel-heading p { max-width: 35ch; color: #b8cbd7; }
         .zr-reel-grid { display: grid; grid-template-columns: minmax(0,2.1fr) minmax(0,1fr); gap: clamp(1rem,3vw,2.5rem); border-top: 1px solid #567080; padding-top: 1rem; }
         .zr-reel :focus-visible { outline: 2px solid #83cee8; outline-offset: 3px; }
@@ -357,7 +357,7 @@
         .zr-estimate-section .zr-estimate-sheet h2 { padding-right: 0; }
         .zr-quote-layout { max-width: 74rem; margin: auto; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,6vw,5rem); align-items: start; }
         .zr-quote-label { color: #216886; font-weight: 700; }
-        .zr-quote-intro h2 { margin: .7rem 0 1rem; font: 700 clamp(2.3rem,5vw,4.3rem)/1.02 "Space Grotesk",sans-serif; letter-spacing: -.055em; }
+        .zr-quote-intro h2 { margin: .7rem 0 1rem; font: 700 clamp(2.3rem,5vw,4.3rem)/1.02 "Instrument Sans","Inter",sans-serif; letter-spacing: -.055em; }
         .zr-quote-intro h2 span { color: #486779; }
         .zr-quote-copy { max-width: 43ch; color: #435b6a; }
         .zr-quote-contact { margin-top: clamp(1.5rem,4vw,3rem); font-style: normal; }
@@ -506,7 +506,9 @@
 </header>
 
 <section class="zr-classic-hero" aria-labelledby="hero-title">
-    <img src="sapphire-workshop.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+    <video class="zr-classic-hero-video" id="home-showcase" muted playsinline loop preload="none" poster="zr-home-floor-showcase.jpg" aria-hidden="true">
+        <source src="zr-home-floor-showcase.mp4" type="video/mp4">
+    </video>
     <div class="zr-classic-hero-content">
         <p class="zr-classic-hero-label">Z&amp;R Epoxy Pros · Family owned</p>
         <h1 id="hero-title">Seamless<br>surfaces</h1>
@@ -857,6 +859,20 @@
     <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const homeShowcase = document.getElementById('home-showcase');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let showcaseVisible = false;
+            function syncShowcasePlayback() {
+                if (showcaseVisible && !reducedMotion.matches) homeShowcase.play().catch(() => {});
+                else homeShowcase.pause();
+            }
+            const showcaseObserver = new IntersectionObserver(([entry]) => {
+                showcaseVisible = entry.isIntersecting;
+                syncShowcasePlayback();
+            }, { threshold: .15 });
+            showcaseObserver.observe(homeShowcase);
+            reducedMotion.addEventListener('change', syncShowcasePlayback);
+
             const serviceTabs = [...document.querySelectorAll('.zr-service-circles [role="tab"]')];
             function selectServiceTab(activeTab) {
                 serviceTabs.forEach((tab) => {
